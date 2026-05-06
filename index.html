@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<title>Apuração de Haveres – Metalúrgica Horizonte</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Lato:wght@300;400;700&display=swap');
+  :root{--navy:#0d1b3e;--blue:#1a3a6e;--gold:#e8b317;--accent:#c8960c;--light:#f4f6fb;--white:#fff;--red:#c0392b;--green:#1a7a3e;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Lato',sans-serif;background:#1a1a2e;color:#1a1a2e;}
+  .slide{width:1280px;min-height:720px;margin:0 auto 6px;position:relative;overflow:hidden;display:flex;flex-direction:column;page-break-after:always;}
+  /* CAPA */
+  .s1{background:linear-gradient(135deg,var(--navy) 0%,#1a3a6e 60%,#0d1b3e 100%);justify-content:center;align-items:center;text-align:center;padding:60px;}
+  .badge{background:var(--accent);color:#fff;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:6px 20px;border-radius:20px;margin-bottom:28px;display:inline-block;}
+  .s1 h1{font-family:'Montserrat',sans-serif;font-size:44px;font-weight:800;color:#fff;line-height:1.15;margin-bottom:12px;}
+  .s1 h1 span{color:var(--gold);}
+  .s1 .sub{font-size:19px;color:rgba(255,255,255,0.75);margin-bottom:44px;font-weight:300;}
+  .divider{width:80px;height:3px;background:var(--gold);margin:0 auto 40px;border-radius:2px;}
+  .team-grid{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:36px;}
+  .chip{background:rgba(255,255,255,0.1);border:1px solid rgba(200,150,12,0.4);color:#fff;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;padding:8px 18px;border-radius:24px;}
+  .meta{color:rgba(255,255,255,0.45);font-size:13px;}
+  /* HEADER */
+  .hdr{background:linear-gradient(90deg,var(--navy),var(--blue));padding:28px 56px 24px;display:flex;align-items:flex-end;gap:18px;flex-shrink:0;}
+  .snum{font-family:'Montserrat',sans-serif;font-size:48px;font-weight:800;color:rgba(255,255,255,0.12);line-height:1;min-width:56px;}
+  .hdr-txt h2{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:700;color:#fff;line-height:1.2;}
+  .hdr-txt p{font-size:13px;color:rgba(255,255,255,0.55);margin-top:4px;}
+  .gbar{width:4px;height:44px;background:var(--gold);border-radius:2px;flex-shrink:0;}
+  /* BODY */
+  .bd{background:var(--light);flex:1;padding:36px 56px;display:flex;flex-direction:column;gap:20px;}
+  .bd.two{flex-direction:row;gap:28px;}
+  .col{flex:1;display:flex;flex-direction:column;gap:16px;}
+  /* CARD */
+  .card{background:#fff;border-radius:10px;padding:20px 24px;box-shadow:0 2px 12px rgba(0,0,0,0.07);}
+  .card.navy{background:var(--navy);color:#fff;}
+  .card.gb{border-left:4px solid var(--gold);}
+  .card.rb{border-left:4px solid var(--red);}
+  .card.grb{border-left:4px solid var(--green);}
+  .ct{font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+  .card.navy .ct{color:var(--gold);}
+  /* TABLE */
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead tr{background:var(--navy);color:#fff;}
+  thead th{padding:10px 12px;text-align:left;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+  thead th:last-child{text-align:right;}
+  tbody tr:nth-child(even){background:#f0f3fa;}
+  tbody td{padding:9px 12px;}
+  tbody td:last-child{text-align:right;font-weight:600;}
+  .tr{background:var(--navy)!important;color:#fff!important;font-family:'Montserrat',sans-serif;font-weight:700;font-size:14px;}
+  .sr td{background:#d8e0f0!important;font-weight:700;}
+  .hr td{background:#fff3cd!important;}
+  .rv{color:var(--red)!important;}
+  .gv{color:var(--green)!important;}
+  /* MISC */
+  .bt{font-size:14px;line-height:1.7;color:#333;}
+  ul.s{list-style:none;padding:0;}
+  ul.s li{padding:7px 0 7px 20px;position:relative;font-size:14px;line-height:1.6;border-bottom:1px solid #eee;}
+  ul.s li:last-child{border-bottom:none;}
+  ul.s li::before{content:'▸';position:absolute;left:0;color:var(--gold);font-size:12px;}
+  .tag{display:inline-block;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:3px 10px;border-radius:12px;}
+  .te{background:#fde8e8;color:var(--red);}
+  .tc{background:#e8f5ee;color:var(--green);}
+  .tw{background:#fff3cd;color:#856404;}
+  .ti{background:#d8e8fd;color:var(--blue);}
+  .ig{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+  .ib{background:#fff;border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,0.07);text-align:center;}
+  .ib .v{font-family:'Montserrat',sans-serif;font-size:26px;font-weight:800;margin:6px 0;}
+  .ib .l{font-size:11px;color:#666;text-transform:uppercase;letter-spacing:1px;font-weight:700;}
+  .plus{color:var(--green);}
+  .minus{color:var(--red);}
+  .ft{background:var(--navy);padding:10px 56px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+  .ft span{font-size:11px;color:rgba(255,255,255,0.4);}
+  /* LAUDO */
+  .lb{background:#fff;flex:1;padding:40px 64px;font-family:'Lato',sans-serif;}
+  .lt{font-family:'Montserrat',sans-serif;font-size:16px;font-weight:800;color:var(--navy);text-align:center;text-transform:uppercase;letter-spacing:2px;border-bottom:2px solid var(--navy);padding-bottom:12px;margin-bottom:18px;}
+  .ls{margin-bottom:14px;}
+  .ls h4{font-family:'Montserrat',sans-serif;font-size:12px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+  .ls p{font-size:13px;line-height:1.75;color:#222;text-align:justify;}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<div class="slide s1">
+  <div class="badge">Perícia Contábil · Direito Empresarial</div>
+  <h1>Apuração de <span>Haveres</span><br/>Metalúrgica Horizonte Ltda.</h1>
+  <p class="sub">Balanço Especial · Balanço de Determinação · Haveres do Sócio Retirante</p>
+  <div class="divider"></div>
+  <div class="team-grid">
+    <span class="chip">Alvaro Ramos</span><span class="chip">Camilla da Paz</span>
+    <span class="chip">Gabrielli Silva</span><span class="chip">Ana Julia</span>
+    <span class="chip">Jamilly Silva</span>
+  </div>
+  <p class="meta">Data-base da perícia: 30 de junho de 2025 &nbsp;|&nbsp; Sócio retirante: Davi (20%)</p>
+</div>
+
+<!-- SLIDE 2 — INTRODUÇÃO -->
+<div class="slide">
+  <div class="hdr"><span class="snum">01</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Introdução – O Caso e o Objetivo</h2><p>Contextualização · Partes Envolvidas · Finalidade da Perícia</p></div>
+  </div>
+  <div class="bd two">
+    <div class="col">
+      <div class="card gb"><div class="ct">A Sociedade</div>
+        <p class="bt"><strong>Metalúrgica Horizonte Ltda.</strong> — fabricante de peças metálicas para máquinas agrícolas.</p>
+        <ul class="s" style="margin-top:10px">
+          <li><strong>André</strong> — 35%</li><li><strong>Bruna</strong> — 25%</li>
+          <li><strong>Caio</strong> — 20%</li><li><strong>Davi (retirante)</strong> — <span class="tag tw">20%</span></li>
+        </ul>
+      </div>
+      <div class="card gb"><div class="ct">O Evento</div>
+        <p class="bt">Em <strong>30/06/2025</strong>, diante de grave divergência societária, foi deliberada a <strong>retirada do sócio Davi</strong>, tornando obrigatória a apuração de haveres com base na situação patrimonial naquela data.</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card gb"><div class="ct">O Problema</div>
+        <p class="bt">A empresa elaborou um <strong>Balanço Patrimonial Especial</strong>. O sócio Davi contestou os valores, alegando <strong>distorções contábeis relevantes</strong> que afetavam o PL e seus haveres.</p>
+      </div>
+      <div class="card navy"><div class="ct">Objetivo da Perícia</div>
+        <ul class="s">
+          <li>Identificar erros no Balanço Especial e na DRE</li>
+          <li>Promover ajustes periciais fundamentados</li>
+          <li>Elaborar o <strong>Balanço de Determinação</strong></li>
+          <li>Apurar os <strong>haveres de Davi (20%)</strong></li>
+          <li>Emitir Parecer Técnico ao magistrado</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>Metalúrgica Horizonte Ltda. · Apuração de Haveres</span><span>Slide 01 / 10</span></div>
+</div>
+
+<!-- SLIDE 3 — BALANÇO ESPECIAL + DRE -->
+<div class="slide">
+  <div class="hdr"><span class="snum">02</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Balanço Especial e DRE da Empresa</h2><p>30/06/2025 · valores em R$</p></div>
+  </div>
+  <div class="bd two" style="gap:24px;font-size:13px;">
+    <div class="col" style="gap:10px;">
+      <div class="card" style="padding:14px 18px;"><div class="ct">Ativo Circulante</div>
+        <table><tbody>
+          <tr><td>Caixa e equivalentes</td><td>180.000</td></tr>
+          <tr><td>Clientes</td><td>320.000</td></tr>
+          <tr><td>Estoques (MP+PE+PA)</td><td>500.000</td></tr>
+          <tr><td>Tributos a recuperar</td><td>45.000</td></tr>
+          <tr class="sr"><td><strong>Total AC</strong></td><td><strong>1.045.000</strong></td></tr>
+        </tbody></table>
+      </div>
+      <div class="card" style="padding:14px 18px;"><div class="ct">Ativo Não Circulante</div>
+        <table><tbody>
+          <tr><td>Depósitos judiciais</td><td>60.000</td></tr>
+          <tr><td>Participações societárias</td><td>35.000</td></tr>
+          <tr><td>Imobilizado líquido</td><td>1.530.000</td></tr>
+          <tr><td>Intangível (Software)</td><td>90.000</td></tr>
+          <tr class="sr"><td><strong>Total ANC</strong></td><td><strong>1.715.000</strong></td></tr>
+        </tbody></table>
+      </div>
+      <div class="card navy" style="padding:12px 18px;text-align:right;">
+        <span style="font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;color:var(--gold);">TOTAL ATIVO R$ 2.760.000</span>
+      </div>
+    </div>
+    <div class="col" style="gap:10px;">
+      <div class="card" style="padding:14px 18px;"><div class="ct">Passivo + PL</div>
+        <table><tbody>
+          <tr><td>Fornecedores</td><td>310.000</td></tr>
+          <tr><td>Salários e encargos</td><td>130.000</td></tr>
+          <tr><td>Empréstimos CP</td><td>180.000</td></tr>
+          <tr><td>Tributos a recolher</td><td>95.000</td></tr>
+          <tr><td>Dividendos a pagar</td><td class="rv">120.000 ⚠</td></tr>
+          <tr class="sr"><td><strong>Total PC</strong></td><td><strong>835.000</strong></td></tr>
+          <tr><td>Empréstimos LP</td><td>420.000</td></tr>
+          <tr><td>Provisão contingências</td><td class="rv">210.000 ⚠</td></tr>
+          <tr class="sr"><td><strong>Total PNC</strong></td><td><strong>630.000</strong></td></tr>
+          <tr><td>Capital Social</td><td>800.000</td></tr>
+          <tr><td>Reservas</td><td>345.000</td></tr>
+          <tr><td>Aj. Avaliação Patrimonial</td><td class="rv">150.000 ⚠</td></tr>
+          <tr class="sr"><td><strong>Total PL</strong></td><td><strong>1.295.000</strong></td></tr>
+        </tbody></table>
+      </div>
+      <div class="card" style="padding:14px 18px;"><div class="ct">DRE jan–jun/2025</div>
+        <table><tbody>
+          <tr><td>Receita Líquida</td><td>2.040.000</td></tr>
+          <tr><td>(-) CPV</td><td>(1.260.000)</td></tr>
+          <tr class="sr"><td><strong>Lucro Bruto</strong></td><td><strong>780.000</strong></td></tr>
+          <tr><td>Desp. Operacionais</td><td>(400.000)</td></tr>
+          <tr><td>Desp. Contingências</td><td class="rv">(110.000) ⚠</td></tr>
+          <tr><td>Desp. Depreciação</td><td>(95.000)</td></tr>
+          <tr><td>Res. Financeiro Líq.</td><td>(45.000)</td></tr>
+          <tr><td>IRPJ e CSLL</td><td>(34.000)</td></tr>
+          <tr class="tr"><td style="color:#fff"><strong>Lucro Líquido</strong></td><td style="color:var(--gold)"><strong>96.000</strong></td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>⚠ Contas com alerta = distorcidas pela perícia</span><span>Slide 02 / 10</span></div>
+</div>
+
+<!-- SLIDE 4 — FATO 1 -->
+<div class="slide">
+  <div class="hdr"><span class="snum">03</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Fato 1 — Ajuste de Avaliação Patrimonial Indevido</h2><p>PL superavaliado · CPC 04-A</p></div>
+  </div>
+  <div class="bd">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div class="card rb"><div class="ct">🚫 Tratamento Adotado</div>
+        <p class="bt">Registrou <strong>R$ 150.000</strong> em Ajustes de Avaliação Patrimonial sem laudo técnico:<br><br>
+        • R$ 90.000 — suposta valorização da marca gerada internamente<br>
+        • R$ 60.000 — reavaliação informal do terreno sem critério formal</p>
+      </div>
+      <div class="card gb"><div class="ct">⚖️ Por que está incorreto</div>
+        <ul class="s">
+          <li><span class="tag te">Vedado</span> CPC 04-A proíbe reconhecer marcas geradas internamente como ativo ou ajuste de avaliação</li>
+          <li><span class="tag te">Sem base</span> Reavaliação de terreno exige laudo de avaliador independente e norma específica</li>
+        </ul>
+      </div>
+      <div class="card grb"><div class="ct">✅ Tratamento Correto</div>
+        <p class="bt">O saldo em Ajustes de Avaliação Patrimonial deve ser <strong>zerado (R$ 0)</strong>. O valor de R$ 150.000 deve ser estornado do PL integralmente.</p>
+      </div>
+    </div>
+    <div class="ig">
+      <div class="ib"><div class="l">Valor Registrado</div><div class="v minus">R$ 150.000</div><div class="l">No PL (indevido)</div></div>
+      <div class="ib"><div class="l">Valor Correto</div><div class="v" style="color:var(--navy)">R$ 0</div><div class="l">Ajuste de Avaliação</div></div>
+      <div class="ib" style="background:#fff0f0"><div class="l">Impacto no PL</div><div class="v minus">− R$ 150.000</div><div class="l">PL Reduzido</div></div>
+    </div>
+    <div class="card navy" style="padding:14px 24px;"><p style="color:#fff;font-size:13.5px;line-height:1.7;">
+      <strong style="color:var(--gold)">Fundamento:</strong> CPC 04-A (Ativo Intangível) veda expressamente o reconhecimento de marcas geradas internamente. Reavaliação de ativos tangíveis exige laudo de avaliador independente. Ausentes os requisitos, o registro é tecnicamente nulo.
+    </p></div>
+  </div>
+  <div class="ft"><span>CPC 04-A · Ajuste de Avaliação Patrimonial zerado</span><span>Slide 03 / 10</span></div>
+</div>
+
+<!-- SLIDE 5 — FATO 2 -->
+<div class="slide">
+  <div class="hdr"><span class="snum">04</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Fato 2 — Provisão para Contingências Superavaliada</h2><p>Passivo inflado · CPC 25 · PL artificialmente reduzido</p></div>
+  </div>
+  <div class="bd">
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:20px;">
+      <div class="card" style="padding:16px 20px;"><div class="ct">Análise das Contingências</div>
+        <table>
+          <thead><tr><th>Processo</th><th>Classificação</th><th>Valor (R$)</th><th>Reconhecer?</th></tr></thead>
+          <tbody>
+            <tr><td>Trabalhista nº 1</td><td><span class="tag tw">Provável</span></td><td>70.000</td><td class="gv">✔ Sim</td></tr>
+            <tr><td>Trabalhista nº 2</td><td><span class="tag ti">Possível</span></td><td>55.000</td><td class="rv">✘ Não</td></tr>
+            <tr><td>Cível nº 3</td><td><span class="tag tc">Remoto</span></td><td>40.000</td><td class="rv">✘ Não</td></tr>
+            <tr><td>Tributário nº 4</td><td><span class="tag tw">Provável</span></td><td>25.000</td><td class="gv">✔ Sim</td></tr>
+            <tr><td>Cível nº 5</td><td><span class="tag ti">Possível</span></td><td>20.000</td><td class="rv">✘ Não</td></tr>
+            <tr class="sr"><td colspan="2"><strong>Total Registrado</strong></td><td><strong>210.000</strong></td><td></td></tr>
+            <tr class="hr"><td colspan="2"><strong>Total Correto (só prováveis)</strong></td><td class="gv"><strong>95.000</strong></td><td class="gv">✔</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="col" style="gap:14px;">
+        <div class="card rb"><div class="ct">🚫 Erro Identificado</div>
+          <p class="bt">A empresa provisionou R$ 210.000 incluindo contingências "possíveis" e "remotas", que não devem ser reconhecidas como provisão contábil.</p>
+        </div>
+        <div class="card grb"><div class="ct">✅ CPC 25</div>
+          <p class="bt"><strong>Provável</strong> → provisão contábil<br><strong>Possível</strong> → só nota explicativa<br><strong>Remoto</strong> → nenhum registro</p>
+        </div>
+        <div class="ig" style="grid-template-columns:1fr 1fr;">
+          <div class="ib" style="background:#fff0f0"><div class="l">Excesso no Passivo</div><div class="v minus">−R$ 115.000</div></div>
+          <div class="ib" style="background:#f0fff4"><div class="l">Impacto no PL</div><div class="v plus">+R$ 115.000</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="card navy" style="padding:12px 24px;"><p style="color:#fff;font-size:13px;line-height:1.7;">
+      <strong style="color:var(--gold)">Fundamento:</strong> CPC 25 — somente perdas prováveis geram reconhecimento como provisão. Perdas possíveis geram nota explicativa; perdas remotas não exigem nenhum registro.
+    </p></div>
+  </div>
+  <div class="ft"><span>CPC 25 · Provisão reduzida de R$ 210.000 para R$ 95.000</span><span>Slide 04 / 10</span></div>
+</div>
+
+<!-- SLIDE 6 — FATO 3 -->
+<div class="slide">
+  <div class="hdr"><span class="snum">05</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Fato 3 — Dividendos a Pagar Reconhecidos Indevidamente</h2><p>Passivo Circulante inflado · Lucro-base contaminado</p></div>
+  </div>
+  <div class="bd">
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;">
+      <div class="card rb"><div class="ct">🚫 Situação Apurada</div>
+        <p class="bt">Empresa registrou <strong>R$ 120.000</strong> de dividendos a pagar com base em balancete interno contaminado por:<br><br>
+        • Ajuste de avaliação patrimonial indevido<br>
+        • Provisão de contingências superavaliada<br>
+        • Lucro distorcido pelos demais erros</p>
+      </div>
+      <div class="card gb"><div class="ct">⚖️ Por que está incorreto</div>
+        <p class="bt">Distribuição intermediária sem base técnica adequada, sem reserva formalmente constituída e com números distorcidos <strong>não tem amparo</strong> societário nem contábil. O valor reconhecido como obrigação excede o que poderia ser distribuído.</p>
+      </div>
+      <div class="card grb"><div class="ct">✅ Valor Correto</div>
+        <p class="bt">Após correção dos erros de base, o valor que poderia ter sido considerado para distribuição é de apenas <strong>R$ 45.000</strong>.</p>
+        <div style="margin-top:12px;padding:10px;background:#e8f5ee;border-radius:8px;text-align:center;">
+          <div style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#1a7a3e;letter-spacing:1px;">EXCESSO A ESTORNAR</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:28px;font-weight:800;color:#c0392b;">R$ 75.000</div>
+        </div>
+      </div>
+    </div>
+    <div class="ig">
+      <div class="ib"><div class="l">Dividendos Registrados</div><div class="v minus">R$ 120.000</div></div>
+      <div class="ib"><div class="l">Dividendos Corretos</div><div class="v" style="color:var(--navy)">R$ 45.000</div></div>
+      <div class="ib" style="background:#f0fff4"><div class="l">Impacto no PL</div><div class="v plus">+R$ 75.000</div></div>
+    </div>
+    <div class="card navy" style="padding:12px 24px;"><p style="color:#fff;font-size:13px;line-height:1.7;">
+      <strong style="color:var(--gold)">Fundamento:</strong> A distribuição de dividendos intermediários exige balanço fidedigno e reservas suficientes. Sem base técnica e com números distorcidos, o passivo foi constituído irregularmente.
+    </p></div>
+  </div>
+  <div class="ft"><span>Dividendos superavaliados em R$ 75.000</span><span>Slide 05 / 10</span></div>
+</div>
+
+<!-- SLIDE 7 — RESUMO AJUSTES -->
+<div class="slide">
+  <div class="hdr"><span class="snum">06</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Resumo Consolidado dos Ajustes Periciais</h2><p>Impacto sobre o Patrimônio Líquido</p></div>
+  </div>
+  <div class="bd">
+    <div class="card" style="padding:16px 20px;"><div class="ct">Quadro Demonstrativo</div>
+      <table>
+        <thead><tr><th>#</th><th>Fato</th><th>Conta Afetada</th><th>Registrado (R$)</th><th>Correto (R$)</th><th>Ajuste no PL (R$)</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag te">01</span></td><td>Ajuste de Avaliação Patrimonial</td><td>Patrimônio Líquido</td><td class="rv">150.000</td><td class="gv">0</td><td class="rv">− 150.000</td></tr>
+          <tr><td><span class="tag te">02</span></td><td>Provisão para Contingências</td><td>Passivo Não Circulante</td><td class="rv">210.000</td><td class="gv">95.000</td><td class="gv">+ 115.000</td></tr>
+          <tr><td><span class="tag te">03</span></td><td>Dividendos a Pagar</td><td>Passivo Circulante</td><td class="rv">120.000</td><td class="gv">45.000</td><td class="gv">+ 75.000</td></tr>
+          <tr class="hr"><td colspan="5"><strong>Ajuste Líquido Total no PL</strong></td><td style="font-family:'Montserrat',sans-serif;font-size:15px;font-weight:800;color:var(--green);text-align:right;"><strong>+ R$ 40.000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:14px;">
+      <div class="ib"><div class="l">PL Original</div><div class="v" style="color:var(--navy)">R$ 1.295.000</div></div>
+      <div class="ib" style="background:#fff0f0"><div class="l">Fato 1 (–)</div><div class="v minus">− 150.000</div></div>
+      <div class="ib" style="background:#f0fff4"><div class="l">Fatos 2 e 3 (+)</div><div class="v plus">+ 190.000</div></div>
+      <div class="ib" style="background:#e8f0ff;border:2px solid var(--blue)"><div class="l">PL Ajustado</div><div class="v" style="color:var(--navy)">R$ 1.335.000</div></div>
+    </div>
+    <div class="card navy" style="padding:14px 24px;"><p style="color:#fff;font-size:13.5px;line-height:1.7;">
+      <strong style="color:var(--gold)">Conclusão parcial:</strong> Os três fatos geram efeito líquido positivo de R$ 40.000 sobre o PL, elevando-o de R$ 1.295.000 para <strong>R$ 1.335.000</strong>. O Balanço Especial subestimava o patrimônio de Davi em R$ 8.000.
+    </p></div>
+  </div>
+  <div class="ft"><span>Ajuste líquido: + R$ 40.000 no PL</span><span>Slide 06 / 10</span></div>
+</div>
+
+<!-- SLIDE 8 — BALANÇO DE DETERMINAÇÃO -->
+<div class="slide">
+  <div class="hdr"><span class="snum">07</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Balanço de Determinação — Comparativo</h2><p>Balanço Especial × Balanço de Determinação · 30/06/2025</p></div>
+  </div>
+  <div class="bd">
+    <div class="card" style="padding:16px 20px;">
+      <table>
+        <thead><tr><th>Conta</th><th>Balanço Especial (R$)</th><th>Ajuste Pericial (R$)</th><th>Balanço Determinação (R$)</th></tr></thead>
+        <tbody>
+          <tr><td colspan="4" style="background:#eaf0ff;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;">ATIVO</td></tr>
+          <tr><td>Total Ativo Circulante</td><td>1.045.000</td><td>—</td><td>1.045.000</td></tr>
+          <tr><td>Total Ativo Não Circulante</td><td>1.715.000</td><td>—</td><td>1.715.000</td></tr>
+          <tr class="sr"><td><strong>TOTAL DO ATIVO</strong></td><td><strong>2.760.000</strong></td><td>—</td><td><strong>2.760.000</strong></td></tr>
+          <tr><td colspan="4" style="background:#fff3e0;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:#856404;letter-spacing:1px;text-transform:uppercase;">PASSIVO</td></tr>
+          <tr><td>PC (exceto dividendos)</td><td>715.000</td><td>—</td><td>715.000</td></tr>
+          <tr class="hr"><td>Dividendos a Pagar</td><td class="rv">120.000</td><td class="gv">− 75.000</td><td class="gv">45.000</td></tr>
+          <tr class="hr"><td>Provisão para Contingências</td><td class="rv">210.000</td><td class="gv">− 115.000</td><td class="gv">95.000</td></tr>
+          <tr><td>Empréstimos LP</td><td>420.000</td><td>—</td><td>420.000</td></tr>
+          <tr class="sr"><td><strong>TOTAL DO PASSIVO</strong></td><td><strong>1.465.000</strong></td><td class="gv"><strong>− 190.000</strong></td><td><strong>1.275.000</strong></td></tr>
+          <tr><td colspan="4" style="background:#e8f0ff;font-family:'Montserrat',sans-serif;font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px;text-transform:uppercase;">PATRIMÔNIO LÍQUIDO</td></tr>
+          <tr><td>Capital Social + Reservas</td><td>1.145.000</td><td>—</td><td>1.145.000</td></tr>
+          <tr class="hr"><td>Ajustes de Avaliação Patrimonial</td><td class="rv">150.000</td><td class="rv">− 150.000</td><td class="gv">0</td></tr>
+          <tr class="hr"><td>Ajuste pericial líquido (Pass. Fatos 2+3)</td><td>—</td><td class="gv">+ 190.000</td><td class="gv">190.000</td></tr>
+          <tr class="tr"><td style="color:#fff"><strong>TOTAL DO PL</strong></td><td style="color:var(--red)"><strong>1.295.000</strong></td><td style="color:var(--gold)"><strong>+ 40.000</strong></td><td style="color:var(--gold)"><strong>1.335.000</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card navy" style="padding:14px 24px;text-align:center;">
+      <span style="font-family:'Montserrat',sans-serif;font-size:14px;color:rgba(255,255,255,0.8);">PL Especial:</span>
+      <span style="font-family:'Montserrat',sans-serif;font-size:18px;font-weight:800;color:var(--red);margin:0 12px;">R$ 1.295.000</span>
+      <span style="color:var(--gold);font-size:20px;font-weight:800;">→</span>
+      <span style="font-family:'Montserrat',sans-serif;font-size:14px;color:rgba(255,255,255,0.8);margin:0 12px;">PL Determinação:</span>
+      <span style="font-family:'Montserrat',sans-serif;font-size:22px;font-weight:800;color:var(--gold);">R$ 1.335.000</span>
+    </div>
+  </div>
+  <div class="ft"><span>Diferença: + R$ 40.000 no PL ajustado</span><span>Slide 07–08 / 10</span></div>
+</div>
+
+<!-- SLIDE 9 — HAVERES -->
+<div class="slide">
+  <div class="hdr"><span class="snum">09</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Apuração dos Haveres — Sócio Davi (20%)</h2><p>Base: Balanço de Determinação em 30/06/2025</p></div>
+  </div>
+  <div class="bd">
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:24px;">
+      <div class="col" style="gap:16px;">
+        <div class="card" style="padding:18px 22px;"><div class="ct">Memória de Cálculo</div>
+          <table><tbody>
+            <tr><td>PL no Balanço Especial</td><td class="rv">R$ 1.295.000</td></tr>
+            <tr><td>(−) Estorno: Aj. Avaliação Patrimonial</td><td class="rv">− R$ 150.000</td></tr>
+            <tr><td>(+) Ajuste: Provisão Contingências</td><td class="gv">+ R$ 115.000</td></tr>
+            <tr><td>(+) Ajuste: Dividendos a Pagar</td><td class="gv">+ R$ 75.000</td></tr>
+            <tr class="sr"><td><strong>PL Ajustado</strong></td><td><strong>R$ 1.335.000</strong></td></tr>
+            <tr><td>Participação de Davi</td><td><strong>× 20%</strong></td></tr>
+            <tr class="tr"><td style="color:#fff"><strong>HAVERES DE DAVI</strong></td><td style="color:var(--gold)"><strong>R$ 267.000</strong></td></tr>
+          </tbody></table>
+        </div>
+        <div class="card navy" style="padding:14px 22px;"><div class="ct">Comparativo</div>
+          <p style="color:rgba(255,255,255,0.8);font-size:13.5px;">Pelo Balanço Especial: <span style="color:var(--red);font-weight:700;">R$ 259.000</span><br>
+          Pelo Balanço de Determinação: <span style="color:var(--gold);font-weight:700;">R$ 267.000</span><br>
+          Diferença que prejudicaria Davi: <span style="color:#fff;font-weight:700;">R$ 8.000</span></p>
+        </div>
+      </div>
+      <div class="col" style="gap:16px;">
+        <div class="card" style="padding:22px;text-align:center;border:2px solid var(--gold);">
+          <div class="ct">Valor Final dos Haveres</div>
+          <div style="font-family:'Montserrat',sans-serif;font-size:52px;font-weight:800;color:var(--navy);margin:10px 0;">R$ 267.000</div>
+          <div style="font-size:14px;color:#666;">Sócio Davi · 20% do PL Ajustado</div>
+        </div>
+        <div class="card" style="padding:16px 20px;"><div class="ct">Distribuição Societária Completa</div>
+          <table>
+            <thead><tr><th>Sócio</th><th>%</th><th>Haveres (R$)</th></tr></thead>
+            <tbody>
+              <tr><td>André</td><td>35%</td><td>467.250</td></tr>
+              <tr><td>Bruna</td><td>25%</td><td>333.750</td></tr>
+              <tr><td>Caio</td><td>20%</td><td>267.000</td></tr>
+              <tr class="hr"><td><strong>Davi (retirante)</strong></td><td><strong>20%</strong></td><td class="gv"><strong>267.000</strong></td></tr>
+              <tr class="tr"><td style="color:#fff"><strong>Total</strong></td><td style="color:#fff"><strong>100%</strong></td><td style="color:var(--gold)"><strong>1.335.000</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>Haveres de Davi: R$ 267.000 (vs. R$ 259.000 pelo Balanço Especial)</span><span>Slide 09 / 10</span></div>
+</div>
+
+<!-- SLIDE 10 — LAUDO -->
+<div class="slide">
+  <div class="hdr"><span class="snum">10</span><div class="gbar"></div>
+    <div class="hdr-txt"><h2>Parecer Técnico Conclusivo ao Magistrado</h2><p>Síntese pericial · Confiabilidade · Valor dos haveres · Recomendações</p></div>
+  </div>
+  <div class="lb">
+    <div class="lt">Parecer Técnico — Apuração de Haveres · Metalúrgica Horizonte Ltda.</div>
+    <div class="ls"><h4>I. Confiabilidade do Balanço Especial</h4>
+      <p>O Balanço Patrimonial Especial elaborado pela sociedade em 30/06/2025 <strong>não é confiável</strong> para fins de apuração de haveres. Foram identificadas três distorções contábeis relevantes que afetaram diretamente a mensuração do Patrimônio Líquido, em violação aos CPC 04-A, CPC 25 e às normas societárias aplicáveis à distribuição de dividendos intermediários.</p>
+    </div>
+    <div class="ls"><h4>II. Distorções e Seus Impactos</h4>
+      <p><strong>Fato 1 — Ajuste de Avaliação Patrimonial (R$ 150.000):</strong> Reconhecimento indevido de marca gerada internamente e reavaliação informal de terreno, ambos sem base normativa. Impacto: redução de R$ 150.000 no PL ajustado. <strong>Fato 2 — Provisão para Contingências (excesso de R$ 115.000):</strong> Inclusão de perdas "possíveis" e "remotas" na provisão, contrariando o CPC 25. O passivo estava inflado, reduzindo o PL indevidamente. <strong>Fato 3 — Dividendos a Pagar (excesso de R$ 75.000):</strong> Distribuição intermediária registrada com base em lucro contaminado pelos demais erros, sem reservas formalmente constituídas e sem base técnica adequada.</p>
+    </div>
+    <div class="ls"><h4>III. Patrimônio Líquido e Haveres do Sócio Retirante</h4>
+      <p>Após os ajustes periciais, o Patrimônio Líquido apurado no Balanço de Determinação em 30/06/2025 é de <strong>R$ 1.335.000</strong> (ajuste líquido positivo de R$ 40.000 sobre o PL original). Os haveres do sócio Davi, titular de 20% do capital social, totalizam <strong>R$ 267.000</strong> — valor superior em R$ 8.000 ao apurado pelo Balanço Especial original (R$ 259.000).</p>
+    </div>
+    <div class="ls"><h4>IV. Recomendações à Sociedade</h4>
+      <p>(a) Adotar laudos de avaliação elaborados por profissionais independentes para qualquer reavaliação de ativos; (b) revisão periódica dos passivos contingentes com aplicação rigorosa do CPC 25; (c) instituir procedimento formal para distribuição de resultados intermediários, com balanço intermediário auditado; (d) implementar controles internos contábeis com supervisão independente para prevenir novas distorções.</p>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 20px;background:#0d1b3e;border-radius:8px;">
+      <span style="font-family:'Montserrat',sans-serif;font-size:12px;color:rgba(255,255,255,0.7);">Data-base: <strong style="color:#fff">30/06/2025</strong></span>
+      <span style="font-family:'Montserrat',sans-serif;font-size:17px;font-weight:800;color:#e8b317;">Haveres do Sócio Davi: R$ 267.000</span>
+      <span style="font-family:'Montserrat',sans-serif;font-size:12px;color:rgba(255,255,255,0.7);">Alvaro · Camilla · Gabrielli · Ana Julia · Jamilly</span>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
